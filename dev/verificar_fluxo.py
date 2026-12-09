@@ -1,6 +1,6 @@
 """Reproduz o fluxo do avaliador (passos 1 a 14) contra a API, usando o modelo falso.
 
-Uso: uv run python -m dev.verificar_fluxo
+Uso: uv run python -m dev.verificar_fluxo [--real]   (--real usa o Gemini do .env)
 Sobe a API em outra porta, com armazenamento temporário, e a reinicia no passo 13.
 """
 
@@ -31,9 +31,13 @@ def check(cond: bool, msg: str) -> None:
         falhas.append(msg)
 
 
+REAL = "--real" in sys.argv
+
+
 def subir(env: dict) -> subprocess.Popen:
+    alvo = "aurora.api:app" if REAL else "dev.app_falso:app"
     p = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "dev.app_falso:app", "--port", str(PORTA), "--log-level", "warning"],
+        [sys.executable, "-m", "uvicorn", alvo, "--port", str(PORTA), "--log-level", "warning"],
         cwd=RAIZ, env=env,
     )
     for _ in range(60):
@@ -81,7 +85,9 @@ def eventos(sid: str) -> list[dict]:
 
 def main() -> int:
     tmp = tempfile.mkdtemp(prefix="aurora-")
-    env = {**os.environ, "AURORA_ARMAZENAMENTO": tmp, "PYTHONIOENCODING": "utf-8", "GOOGLE_API_KEY": "nao-usada"}
+    env = {**os.environ, "AURORA_ARMAZENAMENTO": tmp, "PYTHONIOENCODING": "utf-8"}
+    if not REAL:
+        env["GOOGLE_API_KEY"] = "nao-usada"
     srv = None
     try:
         subprocess.run([sys.executable, "-m", "aurora.restaurar"], cwd=RAIZ, env=env, check=True)

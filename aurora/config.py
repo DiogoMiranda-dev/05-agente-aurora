@@ -18,5 +18,5 @@ CONDOMINIO_DB = ARMAZENAMENTO_DIR / "condominio.db"
 SESSOES_DB = ARMAZENAMENTO_DIR / "sessoes.db"
 
 APP_NAME = "aurora"
-MODELO = os.getenv("AURORA_MODELO") or "gemini-2.5-flash"
+MODELO = os.getenv("AURORA_MODELO") or "gemini-3.5-flash"
 PORTA = int(os.getenv("PORT", "8000"))

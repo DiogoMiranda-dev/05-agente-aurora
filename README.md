@@ -88,7 +88,7 @@ uv sync
 | Variável | Uso |
 |---|---|
 | `GOOGLE_API_KEY` | Chave do Google AI Studio (obrigatória) |
-| `AURORA_MODELO` | Modelo Gemini (opcional; padrão `gemini-2.5-flash`). Confira os modelos e limites disponíveis no seu projeto no AI Studio, pois mudam com frequência |
+| `AURORA_MODELO` | Modelo Gemini (opcional; padrão `gemini-3.5-flash`). Confira os modelos e limites disponíveis no seu projeto no AI Studio, pois mudam com frequência |
 | `AURORA_ARMAZENAMENTO` | Pasta dos arquivos SQLite (opcional; padrão `./armazenamento`) |
 | `PORT` | Porta da API (opcional; padrão 8000) |
 
